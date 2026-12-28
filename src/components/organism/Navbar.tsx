@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
-import { User, Sparkles } from 'lucide-react';
+import { User } from 'lucide-react';
 import { Button } from '@/components/atom/Button';
 
 const NAV_LINKS = [
@@ -17,7 +17,6 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-tetsu-bg/75 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        {/* Marca Tetsuverse com referência ao Kanji 鉄 (Tetsu) */}
         <Link href="/" className="group flex items-center gap-3 focus:outline-none">
           <div className="tetsu-chamfer flex h-10 w-10 items-center justify-center bg-tetsu-surface-elevated border border-tetsu-border group-hover:border-tetsu-accent transition-colors">
             <span className="font-display text-xl font-bold text-tetsu-accent">鉄</span>
@@ -32,7 +31,6 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Links de Navegação com Indicador Deslizante */}
         <nav aria-label="Navegação Principal" className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
@@ -57,7 +55,6 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Acesso à Conta Única Tetsuverse */}
         <div className="flex items-center gap-3">
           <Link href="/login">
             <Button variant="secondary" size="sm">

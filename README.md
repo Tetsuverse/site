@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TETSUVERSE — Interactive Game Publisher Portal
 
-## Getting Started
+![CI Quality Gate](https://github.com)
 
-First, run the development server:
+Portal web oficial e hub de identidade única da publisher **Tetsuverse** (*Tetsu* / 鉄 = ferro, metal forjado). Desenvolvido com foco em navegação instantânea, estética sci-fi/industrial de alto contraste e arquitetura escalável pronta para expansão multiplataforma (Web & Mobile).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Destaques de Arquitetura & Engenharia
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*   **Navegação Fluida & Motion Design:** Transições sem recarregamento (*zero-flicker*) entre categorias e abas usando `AnimatePresence` e indicadores magnéticos (`layoutId`) com **Motion**.
+*   **Temas Dinâmicos por Título:** Cada jogo publicado possui sua própria paleta de destaque (`theme_color`) injetada dinamicamente no Hero Carousel e nos cards de catálogo, abrindo o portal dedicado de cada título em nova aba.
+*   **Single Sign-On & Vínculo de Contas (`Tetsu ID`):** Autenticação unificada via **Supabase Auth** com geração automática de ID público (`#TV-XXXXX`) via Trigger PostgreSQL e vínculo de contas externas/in-game (`linked_accounts`).
+*   **Carregamento Progressivo:** Uso de React `Suspense` e *Skeletons* metálicos dedicados para evitar bloqueios de renderização.
+*   **Quality Gate Bloqueante (CI/CD):** Esteira no **GitHub Actions** exigindo aprovação em **ESLint**, **TypeScript (`tsc`)**, **Testes Unitários (Vitest)**, **Build de Produção** e **Testes E2E (Playwright)** antes de qualquer merge na `main`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Stack Tecnológica
 
-To learn more about Next.js, take a look at the following resources:
+*   **Framework:** Next.js 16 (App Router, Turbopack, Server & Client Components)
+*   **Linguagem:** TypeScript (Strict Mode)
+*   **Estilização & Animação:** Tailwind CSS v4, Motion, Lucide Icons
+*   **Backend & Banco de Dados:** Supabase (PostgreSQL, Row Level Security, Auth & Triggers)
+*   **Testes & Documentação:** Vitest, React Testing Library, Playwright, Storybook
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Como Rodar Localmente
 
-## Deploy on Vercel
+1. **Clone o repositório e instale as dependências:**
+   ```bash
+   git clone https://github.com
+   cd SEU-REPO
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Configure as variáveis de ambiente:**
+   Copie o arquivo `.env.example` para `.env.local` e preencha com as credenciais do seu projeto Supabase:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+   Acesse `http://localhost:3000`.
+
+### Scripts Disponíveis
+*   `npm run dev` — Inicia o ambiente de desenvolvimento.
+*   `npm run test` — Executa a suíte de testes unitários e de componentes (Vitest).
+*   `npm run test:e2e` — Executa os testes end-to-end no navegador (Playwright).
+*   `npm run typecheck` — Valida a tipagem TypeScript em todo o projeto.
+*   `npm run storybook` — Inicia a documentação interativa dos componentes UI.

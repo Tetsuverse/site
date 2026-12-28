@@ -41,7 +41,6 @@ const METRICS = [
 export function AboutSection() {
   return (
     <div className="relative overflow-hidden pt-28 pb-24">
-      {/* Marca d'água monumental do Kanji 鉄 (Tetsu = Ferro/Metal) */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none fixed top-24 right-[-5%] font-display text-[22rem] md:text-[32rem] font-bold leading-none text-white/[0.02]"
@@ -49,7 +48,6 @@ export function AboutSection() {
         鉄
       </div>
 
-      {/* Hero Institucional */}
       <section className="relative z-10 mx-auto max-w-7xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -71,7 +69,6 @@ export function AboutSection() {
           </p>
         </motion.div>
 
-        {/* Faixa de Especificações Técnicas */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +92,6 @@ export function AboutSection() {
         </motion.div>
       </section>
 
-      {/* Pilares da Tetsuverse com Scroll Reveal */}
       <section aria-label="Pilares da Publisher" className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
         <div className="mb-12">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-tetsu-accent">
@@ -149,7 +145,6 @@ export function AboutSection() {
         </div>
       </section>
 
-      {/* Banner CTA Final */}
       <section className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}

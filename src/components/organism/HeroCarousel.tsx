@@ -38,7 +38,6 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
       aria-label="Jogos em Destaque"
       className="relative h-[85vh] min-h-[600px] w-full overflow-hidden bg-tetsu-bg pt-20"
     >
-      {/* Imagem de Fundo com Crossfade e Zoom Suave */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeGame.id}
@@ -48,19 +47,16 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="absolute inset-0"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={activeGame.banner_image_url}
             alt={activeGame.title}
             className="h-full w-full object-cover object-center"
           />
-          {/* Gradientes Cinematográficos Estilo Kuro Games */}
           <div className="absolute inset-0 bg-gradient-to-r from-tetsu-bg via-tetsu-bg/75 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-tetsu-bg via-transparent to-tetsu-bg/40" />
         </motion.div>
       </AnimatePresence>
 
-      {/* Conteúdo Principal do Jogo Selecionado */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6">
         <AnimatePresence mode="wait">
           <motion.div
@@ -71,7 +67,6 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="max-w-2xl"
           >
-            {/* Tag Técnica */}
             <div className="mb-4 inline-flex items-center gap-2 border border-white/15 bg-tetsu-surface/80 backdrop-blur-md px-3 py-1 font-mono text-xs uppercase tracking-widest">
               <span
                 className="h-2 w-2 rounded-full animate-pulse"
@@ -95,7 +90,6 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
               {activeGame.description}
             </p>
 
-            {/* Botão que abre o site oficial do jogo em nova aba */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={activeGame.external_url}
@@ -111,7 +105,6 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
           </motion.div>
         </AnimatePresence>
 
-        {/* Controles e Seletores do Carrossel (estilo Wuthering Waves) */}
         {games.length > 1 && (
           <div className="absolute bottom-10 left-6 right-6 mx-auto flex max-w-7xl items-center justify-between">
             <div className="flex items-center gap-3">
@@ -128,7 +121,6 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
                         : 'border-white/20 opacity-50 hover:opacity-90'
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={game.cover_image_url}
                       alt=""

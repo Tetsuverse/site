@@ -27,9 +27,8 @@ export function GameCard({ game }: GameCardProps) {
       style={{ '--game-accent': game.theme_color } as React.CSSProperties}
       className="tetsu-metal-card group relative flex flex-col overflow-hidden rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--game-accent)]"
     >
-      {/* Capa com Zoom Suave e Overlay Gradiente */}
+
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-tetsu-bg">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={game.cover_image_url}
           alt={`Arte de capa de ${game.title}`}
@@ -37,7 +36,6 @@ export function GameCard({ game }: GameCardProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#10131A] via-[#10131A]/30 to-transparent" />
 
-        {/* Badge de Status */}
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-tetsu-bg/85 backdrop-blur-md border border-tetsu-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-tetsu-text">
           <span
             className="h-1.5 w-1.5 rounded-full"
@@ -46,13 +44,11 @@ export function GameCard({ game }: GameCardProps) {
           {STATUS_LABELS[game.status]}
         </span>
 
-        {/* Ícone de Saída para Site Externo */}
         <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center bg-tetsu-bg/80 backdrop-blur-md border border-tetsu-border text-tetsu-text transition-colors group-hover:border-[var(--game-accent)] group-hover:text-[var(--game-accent)]">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
 
-      {/* Informações do Jogo */}
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <div className="flex flex-wrap gap-1.5 mb-2.5">
@@ -77,7 +73,6 @@ export function GameCard({ game }: GameCardProps) {
           </p>
         </div>
 
-        {/* Barra Inferior com a Cor Temática do Jogo */}
         <div className="mt-5 pt-3 border-t border-tetsu-border/60 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-tetsu-muted group-hover:text-tetsu-text transition-colors">
           <span>Acessar Portal Oficial</span>
           <span

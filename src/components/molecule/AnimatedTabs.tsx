@@ -34,7 +34,6 @@ export function AnimatedTabs({
 
   return (
     <div className="w-full">
-      {/* Barra de Navegação das Abas */}
       <div
         role="tablist"
         aria-label="Categorias"
@@ -69,7 +68,6 @@ export function AnimatedTabs({
                 )}
               </span>
 
-              {/* Indicador Deslizante (estilo Kuro Games) */}
               {isActive && (
                 <motion.div
                   layoutId={layoutId}
@@ -81,8 +79,7 @@ export function AnimatedTabs({
           );
         })}
       </div>
-
-      {/* Conteúdo com Transição Fluida */}
+      
       <div className="mt-6">
         <AnimatePresence mode="wait">
           {activeTab && (

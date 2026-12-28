@@ -1,23 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Tipografia */
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Paleta Tetsu (Metal Forjado & Titânio Escuro) */
   --color-tetsu-bg: #090B0F;
   --color-tetsu-surface: #12151D;
   --color-tetsu-surface-elevated: #1A1F2B;
   --color-tetsu-border: #272E3D;
   --color-tetsu-border-hover: #475269;
 
-  /* Textos */
   --color-tetsu-text: #F3F4F6;
   --color-tetsu-muted: #94A3B8;
 
-  /* Destaque Principal (Aço Incandescente - pode ser sobrescrito por jogo) */
   --color-tetsu-accent: #FF5E1A;
   --color-tetsu-accent-glow: rgba(255, 94, 26, 0.25);
   --color-tetsu-cyan: #00E5FF;
@@ -36,7 +32,6 @@
   }
 }
 
-/* Superfície Metálica com Chanfro Especular no Topo */
 .tetsu-metal-card {
   background: linear-gradient(180deg, #171B26 0%, #10131A 100%);
   border: 1px solid #272E3D;
@@ -51,7 +46,6 @@
     0 12px 30px -10px rgba(0, 0, 0, 0.7);
 }
 
-/* Corte Chanfrado Industrial (45 graus) para Botões e Badges */
 .tetsu-chamfer {
   clip-path: polygon(
     10px 0,
