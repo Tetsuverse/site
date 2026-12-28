@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Rajdhani, JetBrains_Mono } from 'next/font/google';
+import { Navbar } from '@/components/organism/Navbar';
 import './globals.css';
 
 const inter = Inter({
@@ -38,6 +39,7 @@ export default function RootLayout({
       className={`${inter.variable} ${rajdhani.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-tetsu-bg text-tetsu-text font-sans antialiased selection:bg-tetsu-accent selection:text-tetsu-bg">
+        <Navbar />
         {children}
       </body>
     </html>
