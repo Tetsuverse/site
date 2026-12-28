@@ -8,9 +8,7 @@ export interface Game {
   description: string;
   genre: string[];
   status: GameStatus;
-  /** URL do site próprio do jogo que abrirá em nova aba */
   external_url: string;
-  /** Identidade visual própria do jogo para os banners/cards no Tetsuverse */
   theme_color: string;
   cover_image_url: string;
   banner_image_url: string;
@@ -35,7 +33,6 @@ export interface LinkedAccount {
   id: string;
   user_id: string;
   provider: LinkedProvider;
-  /** ID do jogador dentro do jogo específico ou plataforma externa */
   external_account_id: string;
   external_username?: string;
   linked_at: string;

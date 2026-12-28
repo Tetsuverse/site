@@ -69,7 +69,6 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
 
   return (
     <div className="mx-auto max-w-5xl px-6 pt-28 pb-24 space-y-8">
-      {/* Cabeçalho do Perfil Único */}
       <div className="tetsu-metal-card p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-4 border-l-tetsu-accent">
         <div>
           <div className="inline-flex items-center gap-2 bg-tetsu-accent/15 border border-tetsu-accent/40 px-2.5 py-0.5 font-mono text-xs text-tetsu-accent">
@@ -87,9 +86,7 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
         </Button>
       </div>
 
-      {/* Área de Vínculo com Jogos e Plataformas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Formulário de Vínculo */}
         <form
           onSubmit={handleLink}
           className="tetsu-metal-card lg:col-span-5 p-6 space-y-4 h-fit"
@@ -142,7 +139,6 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
           </Button>
         </form>
 
-        {/* Lista de Contas Conectadas */}
         <div className="tetsu-metal-card lg:col-span-7 p-6 space-y-4">
           <div className="flex items-center gap-2">
             <Gamepad2 className="h-5 w-5 text-tetsu-accent" />

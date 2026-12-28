@@ -33,7 +33,7 @@ export function Button({
     primary:
       'bg-[var(--btn-accent,var(--color-accent))] text-bg font-bold hover:brightness-110 shadow-[0_0_20px_rgba(255,94,26,0.2)]',
     secondary:
-      'bg-surface-elevated text-text border border-border hover:border-border-hover hover:bg-[#222836]',
+      'bg-surface-elevated text-text border border-border hover:border-border-hover hover:tetsu-bg-[#222836]',
     ghost:
       'bg-transparent text-muted hover:text-text hover:bg-white/5',
   };
