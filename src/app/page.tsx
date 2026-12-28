@@ -4,6 +4,7 @@ import { HeroCarousel } from '@/components/organism/HeroCarousel';
 import { GamesShowcaseSection } from '@/components/organism//GameShowcaseSection';
 import { GameGridSkeleton } from '@/components/molecule/GameCardSkeleton';
 import type { Game } from '@/types/database';
+export const revalidate = 60;
 
 const FALLBACK_GAMES: Game[] = [
   {
