@@ -68,3 +68,38 @@ export async function linkExternalAccount(
 export async function unlinkExternalAccount(linkId: string) {
   return supabase.from('linked_accounts').delete().eq('id', linkId);
 }
+
+export async function uploadUserAvatar(userId: string, fileBlob: Blob): Promise<string | null> {
+  const filePath = `${userId}/avatar-${Date.now()}.webp`;
+
+  const { error: uploadError } = await supabase.storage
+    .from('avatars')
+    .upload(filePath, fileBlob, {
+      contentType: 'image/webp',
+      upsert: true,
+    });
+
+  if (uploadError) {
+    console.error('Erro ao subir avatar:', uploadError.message);
+    return null;
+  }
+
+  const { data: publicUrlData } = supabase.storage
+    .from('avatars')
+    .getPublicUrl(filePath);
+
+  const avatarUrl = publicUrlData.publicUrl;
+
+  const { error: updateError } = await supabase
+    .from('profiles')
+    .update({ avatar_url: avatarUrl })
+    .eq('id', userId);
+
+  if (updateError) {
+    console.error('Erro ao salvar URL do avatar no perfil:', updateError.message);
+    return null;
+  }
+
+  return avatarUrl;
+}
+
