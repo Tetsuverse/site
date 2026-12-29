@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Anvil, Cpu, Globe, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Anvil, Cpu, Scale, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/atom/Button';
 
@@ -9,38 +9,39 @@ const PILLARS = [
   {
     id: '01',
     icon: Anvil,
-    title: 'Lorem Ipsum Forge',
-    subtitle: 'Engenharia & Precisão',
+    title: 'Engine First // C# Puro',
+    subtitle: 'Determinismo Matemático',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.',
+      'Nossos núcleos de combate e economia são forjados em C# puro, totalmente desacoplados de MonoBehaviour. A engine governa as regras com precisão absoluta enquanto a Unity atua apenas como projeção visual reativa.',
   },
   {
     id: '02',
     icon: Cpu,
-    title: 'Dolor Sit Architecture',
-    subtitle: 'Tecnologia Proprietária',
+    title: 'Core White-Label & Netcode',
+    subtitle: 'Infraestrutura Compartilhada',
     description:
-      'Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit.',
+      'Todos os títulos da publisher compartilham pacotes modulares próprios — como o Tetsuverse.Gacha (inventário, carteira multi-moeda e drops ponderados) — preparados para snapshots binários e Rollback Netcode.',
   },
   {
     id: '03',
-    icon: Globe,
-    title: 'Amet Connected Worlds',
-    subtitle: 'Ecossistema Unificado',
+    icon: Scale,
+    title: 'Competitivo Sem Pay-to-Win',
+    subtitle: 'Monetização Justa',
     description:
-      'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde.',
+      'Acreditamos que a vitória pertence à estratégia. Cartas e mecânicas jogáveis são conquistadas por mérito e progressão; nossos sistemas de gacha são estritamente dedicados a cosméticos e efeitos holográficos.',
   },
 ];
 
 const METRICS = [
-  { label: 'Core Engine', value: 'TETSU-CORE // v1.0' },
-  { label: 'Identity System', value: 'UNIFIED TETSU ID' },
-  { label: 'Headquarters', value: 'SÃO PAULO // BR' },
+  { label: 'Core Runtime', value: 'PURE C# // DECOUPLED' },
+  { label: 'Shared SDK', value: 'TETSUVERSE.GACHA v1.0' },
+  { label: 'Account Hub', value: 'UNIFIED TETSU ID' },
 ];
 
 export function AboutSection() {
   return (
     <div className="relative overflow-hidden pt-28 pb-24">
+      {/* Marca d'água monumental do Kanji 鉄 (Tetsu = Ferro/Metal) */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none fixed top-24 right-[-5%] font-display text-[22rem] md:text-[32rem] font-bold leading-none text-white/[0.02]"
@@ -48,6 +49,7 @@ export function AboutSection() {
         鉄
       </div>
 
+      {/* Hero Institucional */}
       <section className="relative z-10 mx-auto max-w-7xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -59,16 +61,17 @@ export function AboutSection() {
             {"// Manifesto da Publisher"}
           </span>
           <h1 className="mt-3 font-display text-5xl md:text-7xl font-bold uppercase tracking-tight text-tetsu-text leading-[0.95]">
-            Forjados no <span className="text-tetsu-accent">Metal</span>, Movidos por Mundos
+            Forjados no <span className="text-tetsu-accent">Metal</span>, Movidos por Estratégia
           </h1>
           <p className="mt-6 text-base md:text-lg text-tetsu-muted leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae
-            vestibulum vestibulum. Cras venenatis euismod malesuada. Nullam ac erat ante. Sed
-            imperdiet, augue a hendrerit malesuada, velit nunc tristique est, nec fermentum justo
-            sapien at urna.
+            A <strong className="text-tetsu-text">Tetsuverse</strong> nasce da união entre engenharia
+            de software determinística e design tático profundo. Construímos nossos próprios motores
+            em C# desacoplado para garantir partidas competitivas íntegras, economia transparente e um
+            ecossistema conectado por uma única identidade: a <strong className="text-tetsu-text">Tetsu ID</strong>.
           </p>
         </motion.div>
 
+        {/* Faixa de Especificações Técnicas */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,6 +95,7 @@ export function AboutSection() {
         </motion.div>
       </section>
 
+      {/* Pilares da Tetsuverse com Scroll Reveal */}
       <section aria-label="Pilares da Publisher" className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
         <div className="mb-12">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-tetsu-accent">
@@ -137,7 +141,7 @@ export function AboutSection() {
 
                 <div className="mt-6 pt-4 border-t border-tetsu-border/60 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-tetsu-muted">
                   <ShieldCheck className="h-3.5 w-3.5 text-tetsu-accent" />
-                  <span>Tetsuverse Standard</span>
+                  <span>Engine First Standard</span>
                 </div>
               </motion.article>
             );
@@ -145,6 +149,7 @@ export function AboutSection() {
         </div>
       </section>
 
+      {/* Banner CTA Final */}
       <section className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
@@ -155,16 +160,16 @@ export function AboutSection() {
         >
           <div className="max-w-xl">
             <h2 className="font-display text-3xl md:text-4xl font-bold uppercase text-tetsu-text">
-              Explore Nosso Catálogo
+              Entre no Tabuleiro dos Deuses
             </h2>
             <p className="mt-2 text-sm md:text-base text-tetsu-muted">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent
-              libero sed cursus ante dapibus diam.
+              Conheça Bestial, nosso TCG tático com geometria de xadrez e Rollback Netcode, ou forje
+              sua Tetsu ID para sincronizar sua conta no ecossistema.
             </p>
           </div>
           <Link href="/">
             <Button size="lg">
-              <span>Ver Jogos</span>
+              <span>Explorar Jogos</span>
               <ArrowUpRight className="h-5 w-5" />
             </Button>
           </Link>

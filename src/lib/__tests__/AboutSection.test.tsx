@@ -7,16 +7,16 @@ describe('AboutSection Organism', () => {
     render(<AboutSection />);
 
     expect(
-      screen.getByRole('heading', { name: /forjados no metal, movidos por mundos/i })
+      screen.getByRole('heading', { name: /forjados no metal, movidos por estratégia/i })
     ).toBeInTheDocument();
-    expect(screen.getByText('Lorem Ipsum Forge')).toBeInTheDocument();
-    expect(screen.getByText('Dolor Sit Architecture')).toBeInTheDocument();
-    expect(screen.getByText('Amet Connected Worlds')).toBeInTheDocument();
+    expect(screen.getByText('Engine First // C# Puro')).toBeInTheDocument();
+    expect(screen.getByText('Core White-Label & Netcode')).toBeInTheDocument();
+    expect(screen.getByText('Competitivo Sem Pay-to-Win')).toBeInTheDocument();
   });
 
   it('deve conter o link de retorno para o catálogo na home', () => {
     render(<AboutSection />);
-    const link = screen.getByRole('link', { name: /ver jogos/i });
+    const link = screen.getByRole('link', { name: /explorar jogos/i });
     expect(link).toHaveAttribute('href', '/');
   });
 });

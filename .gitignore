@@ -10,8 +10,12 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# testing & reports
 /coverage
+/playwright-report
+/test-results
+/blob-report
+/playwright/.cache
 
 # next.js
 /.next/
@@ -20,8 +24,10 @@
 # production
 /build
 
-# misc
+# misc & OS files
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
 
 # debug
@@ -30,7 +36,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (ignora chaves reais, mas permite o modelo para portfólio)
 .env*
 !.env.example
 
@@ -43,4 +49,3 @@ next-env.d.ts
 
 # storybook
 /storybook-static
-*storybook.log
