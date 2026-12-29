@@ -81,9 +81,8 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-2 font-display text-sm font-semibold uppercase tracking-widest transition-colors ${
-                  isActive ? 'text-tetsu-text' : 'text-tetsu-muted hover:text-tetsu-text'
-                }`}
+                className={`relative py-2 font-display text-sm font-semibold uppercase tracking-widest transition-colors ${isActive ? 'text-tetsu-text' : 'text-tetsu-muted hover:text-tetsu-text'
+                  }`}
               >
                 {link.label}
                 {isActive && (
@@ -98,7 +97,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Botão Tetsu ID Reativo + Menu Mobile */}
+        {/* Botão Tetsu ID Reativo com Avatar + Menu Mobile */}
         <div className="flex items-center gap-3">
           {isCheckingAuth ? (
             <div
@@ -107,8 +106,17 @@ export function Navbar() {
             />
           ) : profile ? (
             <Link href="/account">
-              <Button variant="secondary" size="sm" className="border-tetsu-accent/50">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <Button variant="secondary" size="sm" className="border-tetsu-accent/50 pl-2">
+                {profile.avatar_url ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={profile.avatar_url}
+                    alt=""
+                    className="h-6 w-6 rounded-full object-cover border border-tetsu-accent"
+                  />
+                ) : (
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 ml-1" />
+                )}
                 <span className="max-w-[110px] truncate">{profile.username}</span>
                 <span className="hidden sm:inline font-mono text-[10px] text-tetsu-accent">
                   {profile.tetsu_id}
@@ -124,7 +132,6 @@ export function Navbar() {
             </Link>
           )}
 
-          {/* Botão Hambúrguer Mobile */}
           <button
             type="button"
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}

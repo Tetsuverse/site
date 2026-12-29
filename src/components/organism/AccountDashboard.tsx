@@ -1,15 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Link2, Unlink, LogOut, Gamepad2, Check } from 'lucide-react';
+import { Link2, Unlink, LogOut, Gamepad2, Check, Camera, User } from 'lucide-react';
 import type { LinkedAccount, LinkedProvider, UserProfile } from '@/types/database';
 import {
   linkExternalAccount,
   signOutUser,
   unlinkExternalAccount,
+  uploadUserAvatar,
 } from '@/lib/services/auth';
+import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/atom/Button';
+import { AvatarCropModal } from '@/components/molecule/AvatarCropModal';
 
 interface AccountDashboardProps {
   profile: UserProfile;
@@ -25,6 +28,11 @@ const PROVIDERS: { id: LinkedProvider; label: string; placeholder: string }[] = 
 
 export function AccountDashboard({ profile, initialLinks }: AccountDashboardProps) {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(profile.avatar_url);
+  const [selectedImageSrc, setSelectedImageSrc] = useState<string | null>(null);
+
   const [links, setLinks] = useState<LinkedAccount[]>(initialLinks);
   const [selectedProvider, setSelectedProvider] = useState<LinkedProvider>('tcg_game');
   const [externalId, setExternalId] = useState('');
@@ -32,6 +40,30 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
 
   const activeProviderConfig =
     PROVIDERS.find((p) => p.id === selectedProvider) ?? PROVIDERS[0];
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const objectUrl = URL.createObjectURL(file);
+    setSelectedImageSrc(objectUrl);
+    e.target.value = '';
+  };
+
+  const handleConfirmAvatar = async (croppedBlob: Blob) => {
+    const publicUrl = await uploadUserAvatar(profile.id, croppedBlob);
+    if (publicUrl) {
+      setAvatarUrl(publicUrl);
+      await supabase.auth.refreshSession();
+    }
+  };
+
+  const handleCloseModal = () => {
+    if (selectedImageSrc) {
+      URL.revokeObjectURL(selectedImageSrc);
+    }
+    setSelectedImageSrc(null);
+  };
 
   const handleLink = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,15 +101,52 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
 
   return (
     <div className="mx-auto max-w-5xl px-6 pt-28 pb-24 space-y-8">
+      {/* Cabeçalho do Perfil Único com Avatar Editável */}
       <div className="tetsu-metal-card p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-4 border-l-tetsu-accent">
-        <div>
-          <div className="inline-flex items-center gap-2 bg-tetsu-accent/15 border border-tetsu-accent/40 px-2.5 py-0.5 font-mono text-xs text-tetsu-accent">
-            <span>{profile.tetsu_id}</span>
+        <div className="flex items-center gap-5">
+          {/* Avatar Interativo */}
+          <div className="relative group">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Alterar foto de avatar"
+              className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-tetsu-border bg-tetsu-surface-elevated group-hover:border-tetsu-accent transition-colors cursor-pointer flex items-center justify-center"
+            >
+              {avatarUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={avatarUrl}
+                  alt={`Avatar de ${profile.username}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <User className="h-9 w-9 text-tetsu-muted" />
+              )}
+
+              <span className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity">
+                <Camera className="h-5 w-5 text-tetsu-accent" />
+              </span>
+            </button>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={handleFileSelect}
+              className="hidden"
+              data-testid="avatar-file-input"
+            />
           </div>
-          <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold uppercase text-tetsu-text">
-            {profile.username}
-          </h1>
-          <p className="text-sm text-tetsu-muted">{profile.email}</p>
+
+          <div>
+            <div className="inline-flex items-center gap-2 bg-tetsu-accent/15 border border-tetsu-accent/40 px-2.5 py-0.5 font-mono text-xs text-tetsu-accent">
+              <span>{profile.tetsu_id}</span>
+            </div>
+            <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold uppercase text-tetsu-text">
+              {profile.username}
+            </h1>
+            <p className="text-sm text-tetsu-muted">{profile.email}</p>
+          </div>
         </div>
 
         <Button variant="secondary" size="sm" onClick={handleLogout}>
@@ -86,6 +155,16 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
         </Button>
       </div>
 
+      {/* Modal de Recorte */}
+      {selectedImageSrc && (
+        <AvatarCropModal
+          imageSrc={selectedImageSrc}
+          onClose={handleCloseModal}
+          onConfirm={handleConfirmAvatar}
+        />
+      )}
+
+      {/* Área de Vínculo com Jogos e Plataformas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form
           onSubmit={handleLink}
@@ -180,8 +259,7 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
                       aria-label={`Desvincular ${providerInfo?.label ?? link.provider}`}
                       className="flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs uppercase text-red-400 hover:bg-red-500/10 border border-transparent hover:border-red-500/30 transition-colors cursor-pointer"
                     >
-                      <Unlink className="h-3.5 w-3.5" />
-                      <span>Desvincular</span>
+                      Desvincular
                     </button>
                   </li>
                 );
