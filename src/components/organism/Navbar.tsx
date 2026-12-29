@@ -118,9 +118,6 @@ export function Navbar() {
                   <span className="h-2 w-2 rounded-full bg-emerald-400 ml-1" />
                 )}
                 <span className="max-w-[110px] truncate">{profile.username}</span>
-                <span className="hidden sm:inline font-mono text-[10px] text-tetsu-accent">
-                  {profile.tetsu_id}
-                </span>
               </Button>
             </Link>
           ) : (
