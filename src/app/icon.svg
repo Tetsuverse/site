@@ -1,0 +1,4 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64">
+  <polygon points="10,0 64,0 64,54 54,64 0,64 0,10" fill="#12151D" stroke="#FF5E1A" stroke-width="3"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FF5E1A" font-family="sans-serif" font-weight="bold" font-size="34">鉄</text>
+</svg>
