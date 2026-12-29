@@ -89,7 +89,7 @@ export function Navbar() {
                   <motion.div
                     layoutId="navbar-active-indicator"
                     transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-tetsu-accent shadow-[0_0_10px_var(--color-tetsu-accent)]"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-tetsu-accent shadow-[0_0_10px_var(--color-tetsu-accent)]"
                   />
                 )}
               </Link>
@@ -117,7 +117,7 @@ export function Navbar() {
                 ) : (
                   <span className="h-2 w-2 rounded-full bg-emerald-400 ml-1" />
                 )}
-                <span className="max-w-[110px] truncate">{profile.username}</span>
+                <span className="max-w-27.5 truncate">{profile.username}</span>
               </Button>
             </Link>
           ) : (

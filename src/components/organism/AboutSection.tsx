@@ -44,7 +44,7 @@ export function AboutSection() {
       {/* Marca d'água monumental do Kanji 鉄 (Tetsu = Ferro/Metal) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none fixed top-24 right-[-5%] font-display text-[22rem] md:text-[32rem] font-bold leading-none text-white/[0.02]"
+        className="pointer-events-none select-none fixed top-24 right-[-5%] font-display text-[22rem] md:text-[32rem] font-bold leading-none text-white/2"
       >
         鉄
       </div>

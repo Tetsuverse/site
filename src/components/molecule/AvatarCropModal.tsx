@@ -79,7 +79,7 @@ export function AvatarCropModal({ imageSrc, onClose, onConfirm }: AvatarCropModa
               step={0.1}
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="w-full accent-[var(--color-tetsu-accent)] cursor-pointer"
+              className="w-full accent-(--color-tetsu-accent) cursor-pointer"
             />
           </div>
 

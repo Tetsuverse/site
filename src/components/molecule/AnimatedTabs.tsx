@@ -72,7 +72,7 @@ export function AnimatedTabs({
                 <motion.div
                   layoutId={layoutId}
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-tetsu-accent shadow-[0_0_12px_var(--color-tetsu-accent)]"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-tetsu-accent shadow-[0_0_12px_var(--color-tetsu-accent)]"
                 />
               )}
             </button>

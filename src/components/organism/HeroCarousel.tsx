@@ -36,7 +36,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
   return (
     <section
       aria-label="Jogos em Destaque"
-      className="relative h-[85vh] min-h-[600px] w-full overflow-hidden bg-tetsu-bg pt-20"
+      className="relative h-[85vh] min-h-150 w-full overflow-hidden bg-tetsu-bg pt-20"
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -52,8 +52,8 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
             alt={activeGame.title}
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-tetsu-bg via-tetsu-bg/75 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-tetsu-bg via-transparent to-tetsu-bg/40" />
+          <div className="absolute inset-0 bg-linear-to-r from-tetsu-bg via-tetsu-bg/75 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-tetsu-bg via-transparent to-tetsu-bg/40" />
         </motion.div>
       </AnimatePresence>
 
