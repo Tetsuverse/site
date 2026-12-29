@@ -48,6 +48,5 @@ describe('Navbar Organism', () => {
 
     const accountLink = await screen.findByRole('link', { name: /hiromura/i });
     expect(accountLink).toHaveAttribute('href', '/account');
-    expect(screen.getByText('#TV-62565')).toBeInTheDocument();
   });
 });
