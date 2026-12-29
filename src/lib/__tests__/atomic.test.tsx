@@ -8,11 +8,11 @@ import type { Game } from '@/types/database';
 
 const mockGame: Game = {
   id: '1',
-  slug: 'tetsu-tcg',
-  title: 'Project Iron: TCG',
-  tagline: 'Forje seu deck.',
-  description: 'Card game competitivo tático.',
-  genre: ['Card Game', 'PvP'],
+  slug: 'bestial',
+  title: 'Bestial',
+  tagline: 'Os Deuses jogam e os homens são as peças.',
+  description: 'Aposte no seu Campeão, controle o tabuleiro de 5 slots com geometria de xadrez e domine o Cofre de Moedas antes que suas peças descubram que nunca tiveram escolha.',
+  genre: ['TCG Tático', 'Geometria de Xadrez', 'PvP Rollback'],
   status: 'in_development',
   external_url: 'https://tetsuverse.com',
   theme_color: '#FF5E1A',
@@ -62,7 +62,7 @@ describe('Atomic & Molecular Components', () => {
   it('GameCard deve renderizar os dados do jogo e apontar para o site externo em nova aba', () => {
     render(<GameCard game={mockGame} />);
 
-    const link = screen.getByRole('link', { name: /project iron: tcg/i });
+    const link = screen.getByRole('link', { name: /bestial/i });
     expect(link).toHaveAttribute('href', 'https://tetsuverse.com');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');

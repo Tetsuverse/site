@@ -21,12 +21,12 @@ export const ProjectIronTCG: Story = {
   args: {
     game: {
       id: '1',
-      slug: 'tetsu-tcg',
-      title: 'Project Iron: TCG',
-      tagline: 'Forje seu deck. Domine a arena.',
+      slug: 'bestial',
+      title: 'Bestial',
+      tagline: 'Os Deuses jogam e os homens são as peças.',
       description:
-        'Um card game competitivo tático onde cada carta é forjada para sinergias de alto impacto e partidas rápidas.',
-      genre: ['Card Game', 'Estratégia', 'PvP'],
+        'Aposte no seu Campeão, controle o tabuleiro de 5 slots com geometria de xadrez e domine o Cofre de Moedas antes que suas peças descubram que nunca tiveram escolha.',
+      genre: ['TCG Tático', 'Geometria de Xadrez', 'PvP Rollback'],
       status: 'in_development',
       external_url: 'https://tetsuverse.com',
       theme_color: '#FF5E1A',

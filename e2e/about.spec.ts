@@ -6,9 +6,9 @@ test('deve navegar da Home para a página A Publisher (/about) e voltar', async 
   await page.getByRole('link', { name: /a publisher/i }).click();
   await expect(page).toHaveURL('http://localhost:3000/about');
   await expect(
-    page.getByRole('heading', { name: /forjados no metal, movidos por mundos/i })
+    page.getByRole('heading', { name: /forjados no metal, movidos por estratégia/i })
   ).toBeVisible();
 
-  await page.getByRole('link', { name: /ver jogos/i }).click();
+  await page.getByRole('link', { name: /explorar jogos/i }).click();
   await expect(page).toHaveURL('http://localhost:3000/');
 });

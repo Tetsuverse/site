@@ -4,7 +4,7 @@ test.describe('Home Showcase Tetsuverse', () => {
   test('deve exibir o carrossel hero e navegar pelas abas de jogos fluidamente', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { name: /project iron: tcg/i }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /bestial/i }).first()).toBeVisible();
 
     const devTab = page.getByRole('tab', { name: /em desenvolvimento/i });
     await devTab.click();
