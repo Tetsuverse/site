@@ -55,23 +55,19 @@ export function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-tetsu-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         {/* Marca Tetsuverse */}
-        <Link
-          href="/"
-          onClick={() => setMobileMenuOpen(false)}
-          className="group flex items-center gap-3 focus:outline-none"
-        >
-          <div className="tetsu-chamfer flex h-10 w-10 items-center justify-center bg-tetsu-surface-elevated border border-tetsu-border group-hover:border-tetsu-accent transition-colors">
-            <span className="font-display text-xl font-bold text-tetsu-accent">鉄</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display text-2xl font-bold tracking-widest text-tetsu-text leading-none">
-              TETSU<span className="text-tetsu-accent">VERSE</span>
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.25em] text-tetsu-muted uppercase">
-              Interactive Publisher
-            </span>
-          </div>
+        <Link href="/" className="flex items-center gap-3 group">
+          <img
+            src="/images/brand/tetsuverse-icon.png"
+            alt="Emblema Tetsuverse"
+            className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <img
+            src="/images/brand/tetsuverse-logo.png"
+            alt="Tetsuverse"
+            className="h-7 w-auto object-contain"
+          />
         </Link>
+
 
         {/* Links Desktop */}
         <nav aria-label="Navegação Principal" className="hidden md:flex items-center gap-8">

@@ -23,9 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'TETSUVERSE | Game Publisher & Interactive Worlds',
+  title: 'TETSUVERSE | Gamer Developer & Interactive Worlds',
   description:
     'Portal oficial da Tetsuverse. Explore nossos jogos, conecte sua conta única e mergulhe em universos forjados com precisão.',
+    icons: {
+    icon: '/images/brand/tetsuverse-icon.png',
+    apple: '/images/brand/tetsuverse-logo.png',
+  },
 };
 
 export default function RootLayout({
