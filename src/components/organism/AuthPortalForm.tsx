@@ -6,8 +6,10 @@ import { Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { AnimatedTabs } from '@/components/molecule/AnimatedTabs';
 import { Button } from '@/components/atom/Button';
 import { signInWithEmail, signUpWithEmail } from '@/lib/services/auth';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export function AuthPortalForm() {
+  const { t } = useI18n();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,7 +27,7 @@ export function AuthPortalForm() {
     setIsLoading(false);
 
     if (error) {
-      setErrorMsg(error.message);
+      setErrorMsg(t('auth.genericError'));
       return;
     }
 
@@ -43,7 +45,7 @@ export function AuthPortalForm() {
     setIsLoading(false);
 
     if (error) {
-      setErrorMsg(error.message);
+      setErrorMsg(t('auth.genericError'));
       return;
     }
 
@@ -51,7 +53,7 @@ export function AuthPortalForm() {
       router.push('/account');
       router.refresh();
     } else {
-      setSuccessMsg('Tetsu ID forjado com sucesso! Verifique seu e-mail para ativar a conta.');
+      setSuccessMsg(t('auth.registrationSuccess'));
     }
   };
 
@@ -84,13 +86,13 @@ export function AuthPortalForm() {
   const tabs = [
     {
       id: 'login',
-      label: 'Acessar Conta',
+      label: t('auth.loginTab'),
       content: (
         <form onSubmit={handleLogin} className="space-y-4">
           {feedbackBanner}
           <div>
             <label htmlFor="login-email" className="block font-mono text-xs uppercase text-tetsu-muted">
-              E-mail Tetsu ID
+              {t('auth.emailLabel')}
             </label>
             <input
               id="login-email"
@@ -98,14 +100,14 @@ export function AuthPortalForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="jogador@tetsuverse.com"
+              placeholder={t('auth.emailPlaceholder')}
               className={inputClass}
             />
           </div>
 
           <div>
             <label htmlFor="login-password" className="block font-mono text-xs uppercase text-tetsu-muted">
-              Senha
+              {t('auth.password')}
             </label>
             <input
               id="login-password"
@@ -113,26 +115,26 @@ export function AuthPortalForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder={t('auth.passwordPlaceholder')}
               className={inputClass}
             />
           </div>
 
           <Button type="submit" className="w-full mt-2" isLoading={isLoading}>
-            Entrar no Ecossistema
+            {t('auth.signIn')}
           </Button>
         </form>
       ),
     },
     {
       id: 'register',
-      label: 'Forjar Tetsu ID',
+      label: t('auth.registerTab'),
       content: (
         <form onSubmit={handleRegister} className="space-y-4">
           {feedbackBanner}
           <div>
             <label htmlFor="reg-username" className="block font-mono text-xs uppercase text-tetsu-muted">
-              Codinome (Username)
+              {t('auth.username')}
             </label>
             <input
               id="reg-username"
@@ -141,14 +143,14 @@ export function AuthPortalForm() {
               minLength={3}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="IronCommander"
+              placeholder={t('auth.usernamePlaceholder')}
               className={inputClass}
             />
           </div>
 
           <div>
             <label htmlFor="reg-email" className="block font-mono text-xs uppercase text-tetsu-muted">
-              E-mail
+              {t('auth.email')}
             </label>
             <input
               id="reg-email"
@@ -156,14 +158,14 @@ export function AuthPortalForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="jogador@tetsuverse.com"
+              placeholder={t('auth.emailPlaceholder')}
               className={inputClass}
             />
           </div>
 
           <div>
             <label htmlFor="reg-password" className="block font-mono text-xs uppercase text-tetsu-muted">
-              Senha (mín. 6 caracteres)
+              {t('auth.passwordHint')}
             </label>
             <input
               id="reg-password"
@@ -172,13 +174,13 @@ export function AuthPortalForm() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder={t('auth.passwordPlaceholder')}
               className={inputClass}
             />
           </div>
 
           <Button type="submit" className="w-full mt-2" isLoading={isLoading}>
-            Criar Tetsu ID
+            {t('auth.createAccount')}
           </Button>
         </form>
       ),
@@ -193,10 +195,10 @@ export function AuthPortalForm() {
         </div>
         <div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-tetsu-accent">
-            Single Sign-On // Publisher
+            {t('auth.portalLabel')}
           </span>
           <h1 className="font-display text-2xl font-bold uppercase text-tetsu-text">
-            Portal Tetsu ID
+            {t('auth.portalTitle')}
           </h1>
         </div>
       </div>

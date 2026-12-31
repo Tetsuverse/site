@@ -5,12 +5,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Game } from '@/types/database';
 import { Button } from '@/components/atom/Button';
+import { useI18n } from '@/i18n/I18nProvider';
+import { localizeFallbackGame } from '@/i18n/gameCopy';
 
 interface HeroCarouselProps {
   games: Game[];
 }
 
 export function HeroCarousel({ games }: HeroCarouselProps) {
+  const { locale, t } = useI18n();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -23,7 +26,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
 
   if (games.length === 0) return null;
 
-  const activeGame = games[currentIndex];
+  const activeGame = localizeFallbackGame(games[currentIndex], locale);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev - 1 + games.length) % games.length);
@@ -35,7 +38,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
 
   return (
     <section
-      aria-label="Jogos em Destaque"
+      aria-label={t('home.featuredGames')}
       className="relative h-[85vh] min-h-150 w-full overflow-hidden bg-tetsu-bg pt-20"
     >
       <AnimatePresence mode="wait">
@@ -72,7 +75,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
                 className="h-2 w-2 rounded-full animate-pulse"
                 style={{ backgroundColor: activeGame.theme_color }}
               />
-              <span>Destaque Tetsuverse // 0{currentIndex + 1}</span>
+              <span>{t('home.heroLabel', { number: `0${currentIndex + 1}` })}</span>
             </div>
 
             <h1 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tight text-tetsu-text leading-[0.95]">
@@ -97,7 +100,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
                 rel="noopener noreferrer"
               >
                 <Button size="lg" accentColor={activeGame.theme_color}>
-                  <span>Visitar Site Oficial</span>
+                  <span>{t('home.visitOfficial')}</span>
                   <ArrowUpRight className="h-5 w-5" />
                 </Button>
               </a>
@@ -114,7 +117,7 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
                   <button
                     key={game.id}
                     onClick={() => setCurrentIndex(idx)}
-                    aria-label={`Selecionar ${game.title}`}
+                    aria-label={t('home.selectGame', { title: game.title })}
                     className={`group relative h-14 w-24 md:w-32 overflow-hidden border transition-all cursor-pointer ${
                       isSelected
                         ? 'border-white scale-105 shadow-lg'
@@ -140,14 +143,14 @@ export function HeroCarousel({ games }: HeroCarouselProps) {
             <div className="hidden sm:flex items-center gap-2">
               <button
                 onClick={handlePrev}
-                aria-label="Jogo anterior"
+                aria-label={t('home.previousGame')}
                 className="flex h-11 w-11 items-center justify-center border border-tetsu-border bg-tetsu-surface/80 text-tetsu-text hover:border-tetsu-accent transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={handleNext}
-                aria-label="Próximo jogo"
+                aria-label={t('home.nextGame')}
                 className="flex h-11 w-11 items-center justify-center border border-tetsu-border bg-tetsu-surface/80 text-tetsu-text hover:border-tetsu-accent transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />

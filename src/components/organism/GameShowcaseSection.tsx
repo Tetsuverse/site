@@ -3,12 +3,14 @@
 import { AnimatedTabs, type TabItem } from '@/components/molecule/AnimatedTabs';
 import { GameCard } from '@/components/molecule/GameCard';
 import type { Game } from '@/types/database';
+import { useI18n } from '@/i18n/I18nProvider';
 
 interface GamesShowcaseSectionProps {
   games: Game[];
 }
 
 export function GamesShowcaseSection({ games }: GamesShowcaseSectionProps) {
+  const { t } = useI18n();
   const releasedGames = games.filter(
     (g) => g.status === 'released' || g.status === 'early_access'
   );
@@ -39,21 +41,21 @@ export function GamesShowcaseSection({ games }: GamesShowcaseSectionProps) {
   const tabs: TabItem[] = [
     {
       id: 'all',
-      label: 'Todos os Títulos',
+      label: t('home.allTitles'),
       badge: games.length,
-      content: renderGrid(games, 'Nenhum título cadastrado no catálogo ainda.'),
+      content: renderGrid(games, t('home.noTitles')),
     },
     {
       id: 'available',
-      label: 'Disponíveis',
+      label: t('home.available'),
       badge: releasedGames.length,
-      content: renderGrid(releasedGames, 'Novos lançamentos em preparação na forja.'),
+      content: renderGrid(releasedGames, t('home.noAvailable')),
     },
     {
       id: 'upcoming',
-      label: 'Em Desenvolvimento',
+      label: t('home.inDevelopment'),
       badge: upcomingGames.length,
-      content: renderGrid(upcomingGames, 'Nenhum título em desenvolvimento listado.'),
+      content: renderGrid(upcomingGames, t('home.noDevelopment')),
     },
   ];
 
@@ -62,14 +64,14 @@ export function GamesShowcaseSection({ games }: GamesShowcaseSectionProps) {
       <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-tetsu-accent">
-            {"// Portfólio Oficial"}
+            {t('home.portfolio')}
           </span>
           <h2 className="mt-1 font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-tetsu-text">
-            Nossos Universos
+            {t('home.universes')}
           </h2>
         </div>
         <p className="max-w-md text-sm text-tetsu-muted">
-          Selecione um título para acessar seu portal dedicado, acompanhar novidades e vincular sua Tetsu ID.
+          {t('home.catalogDescription')}
         </p>
       </div>
 

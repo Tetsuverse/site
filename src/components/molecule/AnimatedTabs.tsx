@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useI18n } from '@/i18n/I18nProvider';
 
 export interface TabItem {
   id: string;
@@ -23,6 +24,7 @@ export function AnimatedTabs({
   layoutId = 'tetsu-active-tab',
   onTabChange,
 }: AnimatedTabsProps) {
+  const { t } = useI18n();
   const [activeId, setActiveId] = useState<string>(defaultTabId ?? tabs[0]?.id ?? '');
 
   const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
@@ -36,7 +38,7 @@ export function AnimatedTabs({
     <div className="w-full">
       <div
         role="tablist"
-        aria-label="Categorias"
+        aria-label={t('tabs.categories')}
         className="relative flex items-center gap-2 border-b border-tetsu-border overflow-x-auto no-scrollbar"
       >
         {tabs.map((tab) => {

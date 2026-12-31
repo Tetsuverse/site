@@ -4,41 +4,40 @@ import { motion } from 'motion/react';
 import { Anvil, Cpu, Scale, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/atom/Button';
+import { useI18n } from '@/i18n/I18nProvider';
 
 const PILLARS = [
   {
     id: '01',
     icon: Anvil,
-    title: 'Engine First // C# Puro',
-    subtitle: 'Determinismo Matemático',
-    description:
-      'Nossos núcleos de combate e economia são forjados em C# puro, totalmente desacoplados de MonoBehaviour. A engine governa as regras com precisão absoluta enquanto a Unity atua apenas como projeção visual reativa.',
+    titleKey: 'about.pillarOneTitle',
+    subtitleKey: 'about.pillarOneSubtitle',
+    descriptionKey: 'about.pillarOneDescription',
   },
   {
     id: '02',
     icon: Cpu,
-    title: 'Core White-Label & Netcode',
-    subtitle: 'Infraestrutura Compartilhada',
-    description:
-      'Todos os títulos da publisher compartilham pacotes modulares próprios — como o Tetsuverse.Gacha (inventário, carteira multi-moeda e drops ponderados) — preparados para snapshots binários e Rollback Netcode.',
+    titleKey: 'about.pillarTwoTitle',
+    subtitleKey: 'about.pillarTwoSubtitle',
+    descriptionKey: 'about.pillarTwoDescription',
   },
   {
     id: '03',
     icon: Scale,
-    title: 'Competitivo Sem Pay-to-Win',
-    subtitle: 'Monetização Justa',
-    description:
-      'Acreditamos que a vitória pertence à estratégia. Cartas e mecânicas jogáveis são conquistadas por mérito e progressão; nossos sistemas de gacha são estritamente dedicados a cosméticos e efeitos holográficos.',
+    titleKey: 'about.pillarThreeTitle',
+    subtitleKey: 'about.pillarThreeSubtitle',
+    descriptionKey: 'about.pillarThreeDescription',
   },
-];
+ ] as const;
 
 const METRICS = [
-  { label: 'Core Runtime', value: 'PURE C# // DECOUPLED' },
-  { label: 'Shared SDK', value: 'TETSUVERSE.GACHA v1.0' },
-  { label: 'Account Hub', value: 'UNIFIED TETSU ID' },
-];
+  { labelKey: 'about.coreRuntime', value: 'PURE C# // DECOUPLED' },
+  { labelKey: 'about.sharedSdk', value: 'TETSUVERSE.GACHA v1.0' },
+  { labelKey: 'about.accountHub', value: 'UNIFIED TETSU ID' },
+ ] as const;
 
 export function AboutSection() {
+  const { t } = useI18n();
   return (
     <div className="relative overflow-hidden pt-28 pb-24">
       {/* Marca d'água monumental do Kanji 鉄 (Tetsu = Ferro/Metal) */}
@@ -58,16 +57,13 @@ export function AboutSection() {
           className="max-w-3xl"
         >
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-tetsu-accent">
-            {"// Manifesto da Publisher"}
+            {t('about.manifesto')}
           </span>
           <h1 className="mt-3 font-display text-5xl md:text-7xl font-bold uppercase tracking-tight text-tetsu-text leading-[0.95]">
-            Forjados no <span className="text-tetsu-accent">Metal</span>, Movidos por Estratégia
+            {t('about.headlineStart')} <span className="text-tetsu-accent">{t('about.headlineAccent')}</span>{t('about.headlineEnd')}
           </h1>
           <p className="mt-6 text-base md:text-lg text-tetsu-muted leading-relaxed">
-            A <strong className="text-tetsu-text">Tetsuverse</strong> nasce da união entre engenharia
-            de software determinística e design tático profundo. Construímos nossos próprios motores
-            em C# desacoplado para garantir partidas competitivas íntegras, economia transparente e um
-            ecossistema conectado por uma única identidade: a <strong className="text-tetsu-text">Tetsu ID</strong>.
+            {t('about.introduction')}
           </p>
         </motion.div>
 
@@ -81,11 +77,11 @@ export function AboutSection() {
         >
           {METRICS.map((item) => (
             <div
-              key={item.label}
+              key={item.labelKey}
               className="tetsu-metal-card flex flex-col justify-between p-6 rounded-sm"
             >
               <span className="font-mono text-[11px] uppercase tracking-widest text-tetsu-muted">
-                {item.label}
+                {t(item.labelKey)}
               </span>
               <span className="mt-2 font-display text-2xl font-bold tracking-wider text-tetsu-text">
                 {item.value}
@@ -96,13 +92,13 @@ export function AboutSection() {
       </section>
 
       {/* Pilares da Tetsuverse com Scroll Reveal */}
-      <section aria-label="Pilares da Publisher" className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
+      <section aria-label={t('about.pillarsLabel')} className="relative z-10 mx-auto max-w-7xl px-6 mt-24">
         <div className="mb-12">
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-tetsu-accent">
-            {"// Filosofia & Arquitetura"}
+            {t('about.philosophy')}
           </span>
           <h2 className="mt-1 font-display text-3xl md:text-5xl font-bold uppercase tracking-wide text-tetsu-text">
-            Pilares de Construção
+            {t('about.pillarsTitle')}
           </h2>
         </div>
 
@@ -129,19 +125,19 @@ export function AboutSection() {
                   </div>
 
                   <span className="font-mono text-[11px] uppercase tracking-widest text-tetsu-accent">
-                    {pillar.subtitle}
+                    {t(pillar.subtitleKey)}
                   </span>
                   <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-wide text-tetsu-text">
-                    {pillar.title}
+                    {t(pillar.titleKey)}
                   </h3>
                   <p className="mt-3 text-sm text-tetsu-muted leading-relaxed">
-                    {pillar.description}
+                    {t(pillar.descriptionKey)}
                   </p>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-tetsu-border/60 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-tetsu-muted">
                   <ShieldCheck className="h-3.5 w-3.5 text-tetsu-accent" />
-                  <span>Engine First Standard</span>
+                  <span>{t('about.standard')}</span>
                 </div>
               </motion.article>
             );
@@ -160,16 +156,15 @@ export function AboutSection() {
         >
           <div className="max-w-xl">
             <h2 className="font-display text-3xl md:text-4xl font-bold uppercase text-tetsu-text">
-              Entre no Tabuleiro dos Deuses
+              {t('about.ctaTitle')}
             </h2>
             <p className="mt-2 text-sm md:text-base text-tetsu-muted">
-              Conheça Bestial, nosso TCG tático com geometria de xadrez e Rollback Netcode, ou forje
-              sua Tetsu ID para sincronizar sua conta no ecossistema.
+              {t('about.ctaDescription')}
             </p>
           </div>
           <Link href="/">
             <Button size="lg">
-              <span>Explorar Jogos</span>
+              <span>{t('about.exploreGames')}</span>
               <ArrowUpRight className="h-5 w-5" />
             </Button>
           </Link>

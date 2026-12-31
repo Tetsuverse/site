@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Link2, Unlink, LogOut, Gamepad2, Check, Camera, User } from 'lucide-react';
+import { Link2, LogOut, Gamepad2, Check, Camera, User } from 'lucide-react';
 import type { LinkedAccount, LinkedProvider, UserProfile } from '@/types/database';
 import {
   linkExternalAccount,
@@ -13,20 +13,22 @@ import {
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/atom/Button';
 import { AvatarCropModal } from '@/components/molecule/AvatarCropModal';
+import { useI18n } from '@/i18n/I18nProvider';
 
 interface AccountDashboardProps {
   profile: UserProfile;
   initialLinks: LinkedAccount[];
 }
 
-const PROVIDERS: { id: LinkedProvider; label: string; placeholder: string }[] = [
-  { id: 'tcg_game', label: 'Project Iron: TCG (UID In-Game)', placeholder: 'Ex: TCG-992810' },
-  { id: 'discord', label: 'Discord', placeholder: 'Ex: usuario#0001 ou ID' },
-  { id: 'steam', label: 'Steam ID', placeholder: 'Ex: 76561198000000000' },
-  { id: 'epic', label: 'Epic Games', placeholder: 'Ex: EpicDisplayName' },
+const PROVIDERS: { id: LinkedProvider; labelKey: string; placeholderKey: string }[] = [
+  { id: 'tcg_game', labelKey: 'account.tcgProvider', placeholderKey: 'account.linkPlaceholder' },
+  { id: 'discord', labelKey: 'Discord', placeholderKey: 'account.discordPlaceholder' },
+  { id: 'steam', labelKey: 'Steam ID', placeholderKey: 'account.steamPlaceholder' },
+  { id: 'epic', labelKey: 'Epic Games', placeholderKey: 'account.epicPlaceholder' },
 ];
 
 export function AccountDashboard({ profile, initialLinks }: AccountDashboardProps) {
+  const { t } = useI18n();
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -109,14 +111,14 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              aria-label="Alterar foto de avatar"
+              aria-label={t('account.changeAvatar')}
               className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-tetsu-border bg-tetsu-surface-elevated group-hover:border-tetsu-accent transition-colors cursor-pointer flex items-center justify-center"
             >
               {avatarUrl ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={avatarUrl}
-                  alt={`Avatar de ${profile.username}`}
+                  alt={t('account.avatarAlt', { username: profile.username })}
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -151,7 +153,7 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
 
         <Button variant="secondary" size="sm" onClick={handleLogout}>
           <LogOut className="h-4 w-4" />
-          <span>Encerrar Sessão</span>
+          <span>{t('account.signOut')}</span>
         </Button>
       </div>
 
@@ -173,16 +175,16 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
           <div className="flex items-center gap-2">
             <Link2 className="h-5 w-5 text-tetsu-accent" />
             <h2 className="font-display text-xl font-bold uppercase text-tetsu-text">
-              Vincular Conta / Jogo
+              {t('account.linkTitle')}
             </h2>
           </div>
           <p className="text-xs text-tetsu-muted leading-relaxed">
-            Criou uma conta direto dentro de um jogo da Tetsuverse? Insira seu UID ou código de vínculo para sincronizar seu progresso.
+            {t('account.linkDescription')}
           </p>
 
           <div>
             <label htmlFor="provider-select" className="block font-mono text-xs uppercase text-tetsu-muted">
-              Jogo ou Plataforma
+              {t('account.gameOrPlatform')}
             </label>
             <select
               id="provider-select"
@@ -192,7 +194,7 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
             >
               {PROVIDERS.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.label}
+                  {p.labelKey.includes('.') ? t(p.labelKey as Parameters<typeof t>[0]) : p.labelKey}
                 </option>
               ))}
             </select>
@@ -200,7 +202,7 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
 
           <div>
             <label htmlFor="external-uid" className="block font-mono text-xs uppercase text-tetsu-muted">
-              UID / Código de Vínculo
+              {t('account.linkCode')}
             </label>
             <input
               id="external-uid"
@@ -208,13 +210,13 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
               required
               value={externalId}
               onChange={(e) => setExternalId(e.target.value)}
-              placeholder={activeProviderConfig.placeholder}
+              placeholder={t(activeProviderConfig.placeholderKey as Parameters<typeof t>[0])}
               className="mt-1.5 w-full bg-tetsu-bg border border-tetsu-border px-3.5 py-2.5 text-sm text-tetsu-text focus:border-tetsu-accent focus:outline-none"
             />
           </div>
 
           <Button type="submit" className="w-full" isLoading={isSubmitting}>
-            Sincronizar Vínculo
+            {t('account.syncLink')}
           </Button>
         </form>
 
@@ -222,14 +224,14 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
           <div className="flex items-center gap-2">
             <Gamepad2 className="h-5 w-5 text-tetsu-accent" />
             <h2 className="font-display text-xl font-bold uppercase text-tetsu-text">
-              Conexões Ativas ({links.length})
+              {t('account.activeConnections', { count: links.length })}
             </h2>
           </div>
 
           {links.length === 0 ? (
             <div className="border border-dashed border-tetsu-border p-8 text-center">
               <p className="font-mono text-xs uppercase text-tetsu-muted">
-                Nenhuma conta externa vinculada ao seu Tetsu ID ainda.
+                {t('account.noConnections')}
               </p>
             </div>
           ) : (
@@ -245,21 +247,27 @@ export function AccountDashboard({ profile, initialLinks }: AccountDashboardProp
                       <div className="flex items-center gap-2">
                         <Check className="h-4 w-4 text-emerald-400" />
                         <span className="font-display text-base font-bold uppercase text-tetsu-text">
-                          {providerInfo?.label ?? link.provider}
+                          {providerInfo?.labelKey.includes('.')
+                            ? t(providerInfo.labelKey as Parameters<typeof t>[0])
+                            : providerInfo?.labelKey ?? link.provider}
                         </span>
                       </div>
                       <span className="font-mono text-xs text-tetsu-muted">
-                        ID: {link.external_account_id}
+                        {t('account.accountId', { id: link.external_account_id })}
                       </span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => handleUnlink(link.id)}
-                      aria-label={`Desvincular ${providerInfo?.label ?? link.provider}`}
+                      aria-label={t('account.unlinkAccount', {
+                        provider: providerInfo?.labelKey.includes('.')
+                          ? t(providerInfo.labelKey as Parameters<typeof t>[0])
+                          : providerInfo?.labelKey ?? link.provider,
+                      })}
                       className="flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs uppercase text-red-400 hover:bg-red-500/10 border border-transparent hover:border-red-500/30 transition-colors cursor-pointer"
                     >
-                      Desvincular
+                      {t('account.unlink')}
                     </button>
                   </li>
                 );

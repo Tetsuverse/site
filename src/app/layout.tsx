@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Rajdhani, JetBrains_Mono } from 'next/font/google';
 import { Navbar } from '@/components/organism/Navbar';
+import { I18nProvider } from '@/i18n/I18nProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -24,8 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'TETSUVERSE | Gamer Developer & Interactive Worlds',
-  description:
-    'Portal oficial da Tetsuverse. Explore nossos jogos, conecte sua conta única e mergulhe em universos forjados com precisão.',
+  description: 'Official Tetsuverse portal. Explore our games and connected worlds.',
     icons: {
     icon: '/images/brand/tetsuverse-icon.png',
     apple: '/images/brand/tetsuverse-logo.png',
@@ -43,8 +43,10 @@ export default function RootLayout({
       className={`${inter.variable} ${rajdhani.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-tetsu-bg text-tetsu-text font-sans antialiased selection:bg-tetsu-accent selection:text-tetsu-bg">
-        <Navbar />
-        {children}
+        <I18nProvider>
+          <Navbar />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

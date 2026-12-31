@@ -5,6 +5,7 @@ import Cropper from 'react-easy-crop';
 import { X, ZoomIn, Check } from 'lucide-react';
 import { getCroppedImageBlob, type Area } from '@/lib/utils/cropImage';
 import { Button } from '@/components/atom/Button';
+import { useI18n } from '@/i18n/I18nProvider';
 
 interface AvatarCropModalProps {
   imageSrc: string;
@@ -13,6 +14,7 @@ interface AvatarCropModalProps {
 }
 
 export function AvatarCropModal({ imageSrc, onClose, onConfirm }: AvatarCropModalProps) {
+  const { t } = useI18n();
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
@@ -34,18 +36,18 @@ export function AvatarCropModal({ imageSrc, onClose, onConfirm }: AvatarCropModa
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Recortar Avatar"
+      aria-label={t('avatar.dialogLabel')}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
     >
       <div className="tetsu-metal-card w-full max-w-md overflow-hidden rounded-sm">
         <div className="flex items-center justify-between border-b border-tetsu-border px-5 py-4">
           <h3 className="font-display text-lg font-bold uppercase text-tetsu-text">
-            Ajustar Avatar Tetsu ID
+            {t('avatar.title')}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar modal"
+            aria-label={t('avatar.close')}
             className="text-tetsu-muted hover:text-tetsu-text cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -73,7 +75,7 @@ export function AvatarCropModal({ imageSrc, onClose, onConfirm }: AvatarCropModa
             <ZoomIn className="h-4 w-4 text-tetsu-accent shrink-0" />
             <input
               type="range"
-              aria-label="Zoom do avatar"
+              aria-label={t('avatar.zoom')}
               min={1}
               max={3}
               step={0.1}
@@ -85,11 +87,11 @@ export function AvatarCropModal({ imageSrc, onClose, onConfirm }: AvatarCropModa
 
           <div className="flex justify-end gap-3">
             <Button variant="ghost" size="sm" onClick={onClose} disabled={isSaving}>
-              Cancelar
+              {t('avatar.cancel')}
             </Button>
             <Button size="sm" onClick={handleSave} isLoading={isSaving}>
               <Check className="h-4 w-4" />
-              <span>Salvar Avatar</span>
+              <span>{t('avatar.save')}</span>
             </Button>
           </div>
         </div>

@@ -17,10 +17,8 @@ const FALLBACK_GAMES: Game[] = [
     status: 'in_development',
     external_url: 'https://tetsuverse.com',
     theme_color: '#FF5E1A',
-    cover_image_url:
-      'https://unsplash.com',
-    banner_image_url:
-      'https://unsplash.com',
+    cover_image_url: '/images/games/tcg-cover.png',
+    banner_image_url: '/images/games/tcg-banner.png',
     is_featured: true,
     display_order: 1,
     created_at: '2026-01-01T00:00:00Z',

@@ -6,17 +6,15 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { User, Menu, X } from 'lucide-react';
 import { Button } from '@/components/atom/Button';
+import { LanguageSelector } from '@/components/molecule/LanguageSelector';
+import { useI18n } from '@/i18n/I18nProvider';
 import { supabase } from '@/lib/supabase';
 import { getCurrentUserProfile } from '@/lib/services/auth';
 import type { UserProfile } from '@/types/database';
 
-const NAV_LINKS = [
-  { href: '/', label: 'Universo & Jogos' },
-  { href: '/about', label: 'A Publisher' },
-];
-
 export function Navbar() {
   const pathname = usePathname();
+  const { locale, setLocale, t } = useI18n();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -58,20 +56,23 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-3 group">
           <img
             src="/images/brand/tetsuverse-icon.png"
-            alt="Emblema Tetsuverse"
+            alt={t('navbar.logoAlt')}
             className="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <img
             src="/images/brand/tetsuverse-logo.png"
-            alt="Tetsuverse"
+            alt=""
             className="h-16 w-auto object-contain"
           />
         </Link>
 
 
         {/* Links Desktop */}
-        <nav aria-label="Navegação Principal" className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => {
+        <nav aria-label={t('navbar.mainNavigation')} className="hidden md:flex items-center gap-8">
+          {[
+            { href: '/', label: t('navbar.home') },
+            { href: '/about', label: t('navbar.about') },
+          ].map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
@@ -95,6 +96,9 @@ export function Navbar() {
 
         {/* Botão Tetsu ID Reativo com Avatar + Menu Mobile */}
         <div className="flex items-center gap-3">
+          <div className="hidden md:block">
+            <LanguageSelector locale={locale} label={t('language')} onChange={setLocale} />
+          </div>
           {isCheckingAuth ? (
             <div
               aria-hidden="true"
@@ -120,14 +124,14 @@ export function Navbar() {
             <Link href="/login">
               <Button variant="secondary" size="sm">
                 <User className="h-4 w-4 text-tetsu-accent" />
-                <span>Tetsu ID</span>
+                <span>{t('navbar.account')}</span>
               </Button>
             </Link>
           )}
 
           <button
             type="button"
-            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={mobileMenuOpen ? t('navbar.closeMenu') : t('navbar.openMenu')}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="flex md:hidden h-9 w-9 items-center justify-center border border-tetsu-border bg-tetsu-surface-elevated text-tetsu-text"
           >
@@ -139,10 +143,13 @@ export function Navbar() {
       {/* Menu Dropdown Mobile */}
       {mobileMenuOpen && (
         <nav
-          aria-label="Navegação Mobile"
+          aria-label={t('navbar.mobileNavigation')}
           className="md:hidden border-t border-tetsu-border bg-tetsu-bg/95 px-6 py-4 space-y-3"
         >
-          {NAV_LINKS.map((link) => (
+          {[
+            { href: '/', label: t('navbar.home') },
+            { href: '/about', label: t('navbar.about') },
+          ].map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -152,6 +159,9 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <div className="pt-2 md:hidden">
+            <LanguageSelector locale={locale} label={t('language')} onChange={setLocale} />
+          </div>
         </nav>
       )}
     </header>
