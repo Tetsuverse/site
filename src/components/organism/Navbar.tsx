@@ -59,12 +59,12 @@ export function Navbar() {
           <img
             src="/images/brand/tetsuverse-icon.png"
             alt="Emblema Tetsuverse"
-            className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <img
             src="/images/brand/tetsuverse-logo.png"
             alt="Tetsuverse"
-            className="h-7 w-auto object-contain"
+            className="h-16 w-auto object-contain"
           />
         </Link>
 
